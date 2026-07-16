@@ -397,6 +397,85 @@
   .search-bar input:focus,.search-bar select:focus{border-color:var(--p);
     box-shadow:0 0 0 3px rgba(51,112,255,.12)}
 
+  /* ===== 统一配置消费模块（Hive / DMP / API）===== */
+  .use-way-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+  .use-way-card{position:relative;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);
+    background:#FFF;cursor:pointer;transition:all var(--t-fast);display:flex;flex-direction:column;gap:6px}
+  .use-way-card:hover{border-color:var(--p);box-shadow:var(--shadow)}
+  .use-way-card input[type=radio]{margin-right:6px}
+  .use-way-card.selected{border-color:var(--p);background:linear-gradient(180deg,var(--p-soft),#FFF);
+    box-shadow:0 0 0 3px rgba(51,112,255,.10)}
+  .use-way-card.selected::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--p);font-weight:700;font-size:12px}
+  .use-way-card .uw-title{font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+  .use-way-card .uw-desc{font-size:11px;color:var(--mute);line-height:1.5}
+  .use-way-card .uw-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+  .use-way-card .uw-tags .tg{font-size:10px;padding:1px 6px;border-radius:8px;background:var(--bg2);color:var(--text2)}
+
+  /* 表单原子组件（label / input / select / textarea） */
+  .cfg-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cfg-form .full{grid-column:1/3}
+  .cfg-field{display:flex;flex-direction:column;gap:5px;position:relative}
+  .cfg-field-lbl{font-size:11px;color:var(--text2);display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .cfg-field-lbl b{color:var(--text);font-weight:600}
+  .cfg-field-lbl .req{color:var(--err);margin-left:2px}
+  .cfg-field-lbl .hint{color:var(--mute);font-weight:400;font-size:10px}
+  .cfg-input,.cfg-select,.cfg-textarea{width:100%;padding:8px 10px;border:1px solid var(--line);
+    border-radius:var(--r-sm);background:#FFF;font-size:12.5px;color:var(--text);outline:none;
+    transition:border-color var(--t-fast),box-shadow var(--t-fast);font-family:inherit}
+  .cfg-input:focus,.cfg-select:focus,.cfg-textarea:focus{border-color:var(--p);
+    box-shadow:0 0 0 3px rgba(51,112,255,.12)}
+  .cfg-input.invalid,.cfg-select.invalid,.cfg-textarea.invalid{border-color:var(--err);
+    box-shadow:0 0 0 3px rgba(245,63,63,.10)}
+  .cfg-textarea{min-height:64px;resize:vertical;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;line-height:1.6}
+  .cfg-input:disabled,.cfg-select:disabled{background:var(--bg2);color:var(--mute);cursor:not-allowed}
+  .cfg-err{font-size:10px;color:var(--err);margin-top:2px;display:none}
+  .cfg-err.show{display:flex;align-items:center;gap:4px}
+  .cfg-err.show::before{content:"⚠";font-size:11px}
+  .cfg-help{font-size:10px;color:var(--mute);margin-top:2px}
+  .cfg-inline{display:flex;gap:6px;align-items:center}
+  .cfg-chip-row{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;min-height:34px;
+    border:1px solid var(--line);border-radius:var(--r-sm);background:#FFF}
+  .cfg-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;
+    font-size:11px;background:var(--p-light);color:var(--p);border:1px solid rgba(51,112,255,.2)}
+  .cfg-chip .x{cursor:pointer;color:var(--mute);font-size:10px}
+  .cfg-chip .x:hover{color:var(--err)}
+  .cfg-code{background:#F7F8FA;border:1px solid var(--line);border-radius:6px;padding:10px 12px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;line-height:1.65;color:var(--p-active);
+    overflow-x:auto;position:relative}
+  .cfg-code .cmt{color:var(--mute)}
+  .cfg-code .kw{color:var(--c-purple)}
+  .cfg-code .str{color:var(--c-green)}
+  .cfg-code-copy{position:absolute;top:6px;right:6px;font-size:10px;padding:2px 8px;
+    background:#FFF;border:1px solid var(--line);border-radius:4px;cursor:pointer;color:var(--text2)}
+  .cfg-code-copy:hover{border-color:var(--p);color:var(--p)}
+
+  /* 联动依赖流程条 */
+  .cfg-deps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;
+    background:var(--info-light);border:1px solid rgba(51,112,255,.15);border-radius:var(--r-sm);
+    font-size:11px;color:var(--text2);margin-bottom:10px}
+  .cfg-deps .step{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:10px;
+    background:#FFF;border:1px solid var(--line)}
+  .cfg-deps .step.done{background:var(--ok-light);color:var(--ok);border-color:rgba(0,180,42,.2)}
+  .cfg-deps .step.cur{background:var(--p-light);color:var(--p);border-color:rgba(51,112,255,.2);
+    box-shadow:0 0 0 2px rgba(51,112,255,.08)}
+  .cfg-deps .arw{color:var(--mute)}
+
+  /* 预览摘要卡（右侧） */
+  .cfg-preview{background:linear-gradient(180deg,#F7F9FF,#FFF);border:1px solid var(--line);
+    border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px}
+  .cfg-preview-h{font-size:12px;color:var(--mute);letter-spacing:.5px;text-transform:uppercase}
+  .cfg-preview-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .cfg-preview-row:last-child{border-bottom:none}
+  .cfg-preview-row .k{color:var(--text2)}
+  .cfg-preview-row .v{color:var(--text);font-weight:500;font-feature-settings:"tnum"}
+
+  /* 状态徽章 */
+  .cfg-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:1px 7px;border-radius:10px}
+  .cfg-badge.ok{background:var(--ok-light);color:var(--ok)}
+  .cfg-badge.warn{background:var(--warn-light);color:var(--warn)}
+  .cfg-badge.err{background:var(--err-light);color:var(--err)}
+  .cfg-badge.mute{background:var(--bg2);color:var(--mute)}
+
   /* TAB */
   .tab-bar{display:flex;border-bottom:1px solid var(--line);margin-bottom:14px;gap:4px;overflow-x:auto}
   .tab{padding:10px 16px;cursor:pointer;color:var(--mute);font-size:13px;
@@ -1027,66 +1106,474 @@ window.openAppTimeline=function(appId){
 };
 
 /* ============== B4 配置使用表单（消费方拿到权限后） ============== */
+/* Hive / DMP / API 三通道统一表单 · 状态驱动 · 联动校验 · 实时预览 */
+window.CFG_STATE={};
+
 window.openConfigUseForm=function(appId){
   const a=APPLICATIONS.find(x=>x.appId===appId);if(!a)return;
+  const tag=(window.REAL_TAGS||[]).find(x=>x.id===a.tagId)||{};
+  window.CFG_STATE={
+    appId:a.appId, tagId:a.tagId, tagName:a.tagName, level:a.level,
+    domain:a.domain, owner:a.owner, expireDays:a.expireDays,
+    src:tag.src||`${(a.domain||"").toLowerCase()}.dwd_${a.tagId}`.toLowerCase(),
+    ttl:tag.ttl||"T+1",
+    useway:"api",
+    api:{env:"prod", qps:100, biz:"", cbUrl:"", timeout:200},
+    hive:{db:"profile_secure", view:"", partition:"ds="+todayStr(), joinKey:"user_id", limitRow:1000000, exportType:"none"},
+    dmp:{crowdName:"", channel:"投放中台", conditions:[], estimateReach:0, ttlDay:7, syncPlatform:["oceanengine"]},
+    _errors:{}
+  };
+  renderConfigUseForm();
+  document.getElementById("formModal").classList.add("active");
+};
+
+function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+
+function renderConfigUseForm(){
+  const s=window.CFG_STATE;
+  const a=APPLICATIONS.find(x=>x.appId===s.appId);if(!a)return;
+  const qpsMax={"L4":100,"L3-高":2000,"L3-基础":5000,"L2":5000}[s.level]||1000;
+  const dayMax={"L4":"50 万次/日","L3-高":"200 万次/日","L3-基础":"无限制","L2":"无限制"}[s.level]||"—";
+
   document.getElementById("formModalInner").innerHTML=`
     <div class="modal-head">
       <div class="modal-title">
-        <div class="modal-title-name">⚙️ B4 · 配置使用 · ${a.tagName}
-          <span class="level ${levelClass(a.level)}">${a.level}</span>
-          <span class="pill" style="background:var(--ok-light);color:var(--ok)">已授权 · 剩 ${a.expireDays} 天</span>
+        <div class="modal-title-name">⚙️ B4 · 配置使用 · ${s.tagName}
+          <span class="level ${levelClass(s.level)}">${s.level}</span>
+          <span class="pill" style="background:var(--ok-light);color:var(--ok)">已授权 · 剩 ${s.expireDays} 天</span>
         </div>
-        <div class="modal-title-id">申请单 ${a.appId} · 标签 <code>${a.tagId}</code></div>
+        <div class="modal-title-id">申请单 ${s.appId} · 标签 <code>${s.tagId}</code> · Owner ${s.owner}</div>
       </div>
       <button class="modal-close" onclick="closeFormModal()">✕</button>
     </div>
     <div class="modal-body" style="grid-template-columns:1fr">
+
+      <div class="cfg-deps">
+        <span class="step done">① 授权已通过</span><span class="arw">→</span>
+        <span class="step cur">② 选择消费方式</span><span class="arw">→</span>
+        <span class="step">③ 填写配置</span><span class="arw">→</span>
+        <span class="step">④ 校验预览</span><span class="arw">→</span>
+        <span class="step">⑤ 一键接入</span>
+        <span style="margin-left:auto;font-size:10px" class="cfg-badge mute">L4/L3-高 配置将实时同步至 Owner 群</span>
+      </div>
+
       <div class="meta-card">
-        <div class="meta-card-title"><span class="dot"></span>① 调用方式（按需选择）</div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
-          <label style="padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg2)">
-            <input type="radio" name="useway" value="api" checked/> <b>API 调用</b>
-            <div style="font-size:11px;color:var(--mute);margin-top:4px">实时 RESTful 接口，QPS 限额 5000</div>
-          </label>
-          <label style="padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg2)">
-            <input type="radio" name="useway" value="hive"/> <b>Hive 表查询</b>
-            <div style="font-size:11px;color:var(--mute);margin-top:4px">天级离线分析 · 自动脱敏视图</div>
-          </label>
-          <label style="padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg2)">
-            <input type="radio" name="useway" value="dmp"/> <b>DMP 圈人</b>
-            <div style="font-size:11px;color:var(--mute);margin-top:4px">直接在投放平台圈选人群包</div>
-          </label>
+        <div class="meta-card-title"><span class="dot"></span>① 调用方式（按需选择 · 决定下方表单联动）</div>
+        <div class="use-way-grid">
+          ${["api","hive","dmp"].map(k=>{
+            const info={
+              api:{icon:"⚡",title:"API 调用",desc:"实时 RESTful 接口",tags:["实时","QPS "+qpsMax,"低延迟"]},
+              hive:{icon:"🗄️",title:"Hive 表查询",desc:"天级离线分析 · 自动脱敏视图",tags:["T+1","自动脱敏","大批量"]},
+              dmp:{icon:"🎯",title:"DMP 圈人",desc:"直接在投放平台圈选人群包",tags:["人群包","定向投放","跨平台同步"]}
+            }[k];
+            const sel=s.useway===k?"selected":"";
+            return `<label class="use-way-card ${sel}" onclick="switchUseWay('${k}')">
+              <div class="uw-title"><input type="radio" name="useway" value="${k}" ${s.useway===k?"checked":""}/>${info.icon} ${info.title}</div>
+              <div class="uw-desc">${info.desc}</div>
+              <div class="uw-tags">${info.tags.map(t=>`<span class="tg">${t}</span>`).join("")}</div>
+            </label>`;
+          }).join("")}
         </div>
       </div>
+
+      <div id="cfgFormArea"></div>
+
       <div class="meta-card">
-        <div class="meta-card-title"><span class="dot" style="background:var(--p2)"></span>② 调用代码片段（一键复制）</div>
-        <div style="background:#F7F8FA;border-radius:8px;padding:12px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12px;line-height:1.6;color:var(--p-active);border:1px solid var(--line);overflow-x:auto">
-<span style="color:var(--mute)"># cURL 示例</span><br/>
-curl -H "X-Profile-Token: $TOKEN" \\<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;-d '{"user_id":"u123","tag_id":"${a.tagId}"}' \\<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;https://profile.bytedance.com/api/v1/get<br/><br/>
-<span style="color:var(--mute)"># Python SDK</span><br/>
-from bytedance_profile import Client<br/>
-client = Client(token=$TOKEN)<br/>
-val = client.get_tag(user_id="u123", tag_id="${a.tagId}")
+        <div class="meta-card-title"><span class="dot" style="background:var(--ok)"></span>③ 调用配额 / 监控（依据分级自动生效，与"申请单"联动）</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;font-size:12px">
+          <div class="meta-row"><div class="k">QPS 上限</div><div class="v">${qpsMax} / 秒</div></div>
+          <div class="meta-row"><div class="k">日调用上限</div><div class="v">${dayMax}</div></div>
+          <div class="meta-row"><div class="k">字段脱敏</div><div class="v">${ROLES[currentRole].maskPII?"已开启 · PII 字段自动 hash":"按角色解密"}</div></div>
+          <div class="meta-row"><div class="k">异常监控</div><div class="v">半夜大查 / QPS 翻倍 / 跨业务调用 自动告警</div></div>
         </div>
       </div>
-      <div class="meta-card">
-        <div class="meta-card-title"><span class="dot" style="background:var(--ok)"></span>③ 调用配额 / 监控</div>
-        <div class="meta-row"><div class="k">QPS 上限</div><div class="v">${a.level==="L4"?"100":a.level==="L3-高"?"2000":"5000"} / 秒</div></div>
-        <div class="meta-row"><div class="k">日调用上限</div><div class="v">${a.level==="L4"?"50 万次/日":a.level==="L3-高"?"200 万次/日":"无限制"}</div></div>
-        <div class="meta-row"><div class="k">字段脱敏</div><div class="v">${ROLES[currentRole].maskPII?"已开启 · PII 字段自动 hash":"按角色解密"}</div></div>
-        <div class="meta-row"><div class="k">异常监控</div><div class="v">已订阅 · 半夜大查 / QPS 翻倍 / 跨业务调用 自动告警</div></div>
-      </div>
+
+      <div id="cfgPreviewArea"></div>
+
     </div>
     <div class="modal-foot">
-      <div style="font-size:11px;color:var(--mute)">📌 当前权限将在 ${a.expireDays} 天后到期，到期前 7 天系统会自动飞书提醒续期</div>
+      <div style="font-size:11px;color:var(--mute);flex:1">📌 权限剩 ${s.expireDays} 天到期，到期前 7 天飞书自动提醒续期 · 全部配置写入审计日志</div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-ghost" onclick="closeFormModal()">关闭</button>
-        <button class="btn" onclick="navigator.clipboard?.writeText('${a.tagId}');closeFormModal();showResultToast('✓ 已复制 tag_id：${a.tagId}\\n配置已生效，可立即调用')">复制并启用</button>
+        <button class="btn btn-ghost" onclick="validateCfgForm(true)">🔍 仅校验</button>
+        <button class="btn" onclick="submitCfgForm()">✓ 保存并启用</button>
       </div>
     </div>`;
-  document.getElementById("formModal").classList.add("active");
+  renderCfgFormArea();
+  renderCfgPreview();
+}
+
+/* 切换调用方式 */
+window.switchUseWay=function(way){
+  window.CFG_STATE.useway=way;
+  window.CFG_STATE._errors={};
+  document.querySelectorAll(".use-way-card").forEach(el=>{
+    el.classList.toggle("selected", el.querySelector("input").value===way);
+    el.querySelector("input").checked = el.querySelector("input").value===way;
+  });
+  renderCfgFormArea();
+  renderCfgPreview();
+};
+
+/* 依据 useway 渲染中部表单 */
+function renderCfgFormArea(){
+  const s=window.CFG_STATE;
+  const box=document.getElementById("cfgFormArea");
+  if(!box)return;
+  const err=(k)=>s._errors[k]?`<div class="cfg-err show">${s._errors[k]}</div>`:`<div class="cfg-err"></div>`;
+  const inv=(k)=>s._errors[k]?"invalid":"";
+
+  if(s.useway==="api"){
+    box.innerHTML=`
+      <div class="meta-card">
+        <div class="meta-card-title"><span class="dot" style="background:var(--p2)"></span>② API 调用配置 <span class="cfg-badge ok">RESTful</span></div>
+        <div class="cfg-form">
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>调用环境<span class="req">*</span></b><span class="hint">prod 走线上，pre 仅测试</span></div>
+            <select class="cfg-select ${inv("api.env")}" onchange="updateCfg('api.env',this.value)">
+              <option value="prod" ${s.api.env==="prod"?"selected":""}>prod · 线上生产</option>
+              <option value="pre"  ${s.api.env==="pre"?"selected":""}>pre · 预发验证</option>
+              <option value="boe"  ${s.api.env==="boe"?"selected":""}>boe · 离线测试</option>
+            </select>${err("api.env")}
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>业务方标识 biz_id<span class="req">*</span></b><span class="hint">6-32 位小写字母/数字/下划线</span></div>
+            <input class="cfg-input ${inv("api.biz")}" placeholder="如 ecom_growth_2026" value="${s.api.biz}" oninput="updateCfg('api.biz',this.value)"/>
+            ${err("api.biz")}
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>期望 QPS<span class="req">*</span></b><span class="hint">当前分级上限：${{"L4":100,"L3-高":2000,"L3-基础":5000,"L2":5000}[s.level]||1000}</span></div>
+            <input type="number" class="cfg-input ${inv("api.qps")}" min="1" value="${s.api.qps}" oninput="updateCfg('api.qps',Number(this.value)||0)"/>
+            ${err("api.qps")}
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>超时 timeout (ms)</b><span class="hint">50 ~ 3000</span></div>
+            <input type="number" class="cfg-input ${inv("api.timeout")}" min="50" max="3000" value="${s.api.timeout}" oninput="updateCfg('api.timeout',Number(this.value)||0)"/>
+            ${err("api.timeout")}
+          </div>
+          <div class="cfg-field full">
+            <div class="cfg-field-lbl"><b>异步回调地址（可选）</b><span class="hint">HTTPS · 用于大批量异步查询</span></div>
+            <input class="cfg-input ${inv("api.cbUrl")}" placeholder="https://your-service/callback" value="${s.api.cbUrl}" oninput="updateCfg('api.cbUrl',this.value)"/>
+            ${err("api.cbUrl")}
+          </div>
+          <div class="cfg-field full">
+            <div class="cfg-field-lbl"><b>调用代码片段</b><span class="hint">依据上方配置实时生成 · 点击复制</span></div>
+            <div class="cfg-code" id="cfgCodeBox">${genApiCode()}
+              <button class="cfg-code-copy" onclick="copyCfgCode()">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  else if(s.useway==="hive"){
+    box.innerHTML=`
+      <div class="meta-card">
+        <div class="meta-card-title"><span class="dot" style="background:var(--c-cyan)"></span>② Hive 表查询配置 <span class="cfg-badge warn">离线 · 自动脱敏视图</span></div>
+        <div class="cfg-form">
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>目标数据库<span class="req">*</span></b><span class="hint">仅可选授权白名单</span></div>
+            <select class="cfg-select" onchange="updateCfg('hive.db',this.value)">
+              <option value="profile_secure" ${s.hive.db==="profile_secure"?"selected":""}>profile_secure · 脱敏视图库（推荐）</option>
+              <option value="profile_dw"     ${s.hive.db==="profile_dw"?"selected":""}>profile_dw · 数仓明细库</option>
+              <option value="profile_ads"    ${s.hive.db==="profile_ads"?"selected":""}>profile_ads · 应用集市</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>源表<span class="req">*</span></b><span class="hint">从标签元数据自动带入 · 可覆写</span></div>
+            <input class="cfg-input" value="${s.src}" disabled/>
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>下游脱敏视图名<span class="req">*</span></b><span class="hint">3-64 位 · 建议以 v_ 开头</span></div>
+            <input class="cfg-input ${inv("hive.view")}" placeholder="如 v_ecom_active_user_d" value="${s.hive.view}" oninput="updateCfg('hive.view',this.value)"/>
+            ${err("hive.view")}
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>分区 ds<span class="req">*</span></b><span class="hint">默认今日 · 支持 \${bizdate}</span></div>
+            <input class="cfg-input ${inv("hive.partition")}" value="${s.hive.partition}" oninput="updateCfg('hive.partition',this.value)"/>
+            ${err("hive.partition")}
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>关联主键 join key<span class="req">*</span></b><span class="hint">与下游表 JOIN 用</span></div>
+            <select class="cfg-select" onchange="updateCfg('hive.joinKey',this.value)">
+              <option value="user_id" ${s.hive.joinKey==="user_id"?"selected":""}>user_id</option>
+              <option value="device_id" ${s.hive.joinKey==="device_id"?"selected":""}>device_id</option>
+              <option value="phone_md5" ${s.hive.joinKey==="phone_md5"?"selected":""}>phone_md5</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>行数上限</b><span class="hint">L4 强制 ≤ 10 万</span></div>
+            <input type="number" class="cfg-input ${inv("hive.limitRow")}" value="${s.hive.limitRow}" oninput="updateCfg('hive.limitRow',Number(this.value)||0)"/>
+            ${err("hive.limitRow")}
+          </div>
+          <div class="cfg-field full">
+            <div class="cfg-field-lbl"><b>导出方式</b><span class="hint">L3-高 及以上需走审批 · 默认不允许下载</span></div>
+            <div class="cfg-inline">
+              ${["none","preview","download"].map(v=>{
+                const lb={none:"仅查询",preview:"仅预览 100 行",download:"下载 CSV（需审批）"}[v];
+                return `<label class="cfg-inline" style="padding:4px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:${s.hive.exportType===v?"var(--p-light)":"#FFF"}">
+                  <input type="radio" name="hexp" value="${v}" ${s.hive.exportType===v?"checked":""} onchange="updateCfg('hive.exportType','${v}')"/>${lb}
+                </label>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="cfg-field full">
+            <div class="cfg-field-lbl"><b>生成的 Hive SQL</b><span class="hint">实时渲染 · 点击复制</span></div>
+            <div class="cfg-code" id="cfgCodeBox">${genHiveSql()}
+              <button class="cfg-code-copy" onclick="copyCfgCode()">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  else if(s.useway==="dmp"){
+    box.innerHTML=`
+      <div class="meta-card">
+        <div class="meta-card-title"><span class="dot" style="background:var(--c-magenta)"></span>② DMP 圈人人群包配置 <span class="cfg-badge warn">跨平台同步 · 需 Owner 签发 crowd_key</span></div>
+        <div class="cfg-form">
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>人群包名称<span class="req">*</span></b><span class="hint">4-40 位 · 中英数下划线</span></div>
+            <input class="cfg-input ${inv("dmp.crowdName")}" placeholder="如 高价值电商用户_20260715" value="${s.dmp.crowdName}" oninput="updateCfg('dmp.crowdName',this.value)"/>
+            ${err("dmp.crowdName")}
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>投放渠道</b><span class="hint">下游承接系统</span></div>
+            <select class="cfg-select" onchange="updateCfg('dmp.channel',this.value)">
+              <option ${s.dmp.channel==="投放中台"?"selected":""}>投放中台</option>
+              <option ${s.dmp.channel==="Push 中心"?"selected":""}>Push 中心</option>
+              <option ${s.dmp.channel==="Feeds A/B"?"selected":""}>Feeds A/B</option>
+              <option ${s.dmp.channel==="外呼系统"?"selected":""}>外呼系统</option>
+            </select>
+          </div>
+          <div class="cfg-field full">
+            <div class="cfg-field-lbl"><b>筛选条件<span class="req">*</span></b><span class="hint">至少 1 条 · 支持 AND / OR 组合</span></div>
+            <div class="cfg-chip-row" id="dmpCondsChips">
+              ${(s.dmp.conditions||[]).map((c,i)=>`<span class="cfg-chip">${c}<span class="x" onclick="removeDmpCond(${i})">✕</span></span>`).join("")}
+              ${s.dmp.conditions.length===0?`<span style="color:var(--mute);font-size:11px">尚未添加筛选条件，点击下方按钮</span>`:""}
+            </div>
+            <div class="cfg-inline" style="margin-top:6px;flex-wrap:wrap">
+              <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="addDmpCond('${s.tagName} = 是')">+ 命中 ${s.tagName}</button>
+              <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="addDmpCond('近 30 日活跃 = 是')">+ 近 30 日活跃</button>
+              <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="addDmpCond('年龄 ∈ [18, 45]')">+ 年龄 18-45</button>
+              <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="promptDmpCond()">+ 自定义…</button>
+            </div>
+            ${err("dmp.conditions")}
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>预估触达（万人）</b><span class="hint">保存时会自动校准</span></div>
+            <div class="cfg-inline">
+              <input type="number" class="cfg-input" value="${s.dmp.estimateReach}" oninput="updateCfg('dmp.estimateReach',Number(this.value)||0)" style="flex:1"/>
+              <button class="btn btn-ghost" style="padding:6px 12px;font-size:11px" onclick="estimateDmpReach()">重新预估</button>
+            </div>
+          </div>
+          <div class="cfg-field">
+            <div class="cfg-field-lbl"><b>人群包有效期（天）</b><span class="hint">L4 ≤ 3 天 · L3-高 ≤ 7 天</span></div>
+            <input type="number" class="cfg-input ${inv("dmp.ttlDay")}" value="${s.dmp.ttlDay}" oninput="updateCfg('dmp.ttlDay',Number(this.value)||0)"/>
+            ${err("dmp.ttlDay")}
+          </div>
+          <div class="cfg-field full">
+            <div class="cfg-field-lbl"><b>同步至平台</b><span class="hint">多选 · 至少 1 个</span></div>
+            <div class="cfg-inline" style="flex-wrap:wrap">
+              ${[
+                {v:"oceanengine",l:"巨量引擎"},
+                {v:"douyin_ad",l:"抖音广告"},
+                {v:"toutiao_ad",l:"今日头条"},
+                {v:"push_center",l:"Push 中心"},
+                {v:"outbound",l:"外呼系统"}
+              ].map(p=>{
+                const ck=(s.dmp.syncPlatform||[]).includes(p.v);
+                return `<label style="padding:4px 10px;border:1px solid ${ck?"var(--p)":"var(--line)"};border-radius:6px;cursor:pointer;background:${ck?"var(--p-light)":"#FFF"};font-size:11px">
+                  <input type="checkbox" ${ck?"checked":""} onchange="toggleDmpPlatform('${p.v}')"/> ${p.l}
+                </label>`;
+              }).join("")}
+            </div>
+            ${err("dmp.syncPlatform")}
+          </div>
+          <div class="cfg-field full">
+            <div class="cfg-field-lbl"><b>圈人 DSL（自动生成）</b><span class="hint">保存后由 DMP 引擎解析</span></div>
+            <div class="cfg-code" id="cfgCodeBox">${genDmpDsl()}
+              <button class="cfg-code-copy" onclick="copyCfgCode()">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+}
+
+/* 依据当前 useway + 表单值渲染右下预览摘要 */
+function renderCfgPreview(){
+  const s=window.CFG_STATE;const box=document.getElementById("cfgPreviewArea");if(!box)return;
+  const rows=[];
+  rows.push({k:"申请单",v:s.appId});
+  rows.push({k:"标签",v:`${s.tagName} · ${s.tagId}`});
+  rows.push({k:"消费方式",v:{api:"API 调用",hive:"Hive 表查询",dmp:"DMP 圈人"}[s.useway]});
+  if(s.useway==="api"){
+    rows.push({k:"环境 / QPS",v:`${s.api.env} · ${s.api.qps}/s`});
+    rows.push({k:"业务 biz_id",v:s.api.biz||`<span style="color:var(--mute)">未填</span>`});
+    rows.push({k:"回调",v:s.api.cbUrl||"—"});
+  } else if(s.useway==="hive"){
+    rows.push({k:"目标表",v:`${s.hive.db}.${s.hive.view||"<未命名>"}`});
+    rows.push({k:"分区 / 主键",v:`${s.hive.partition} / ${s.hive.joinKey}`});
+    rows.push({k:"导出方式",v:{none:"仅查询",preview:"仅预览",download:"下载 CSV"}[s.hive.exportType]});
+  } else {
+    rows.push({k:"人群包",v:s.dmp.crowdName||`<span style="color:var(--mute)">未命名</span>`});
+    rows.push({k:"条件数 / 预估",v:`${s.dmp.conditions.length} 条 · ${s.dmp.estimateReach} 万人`});
+    rows.push({k:"同步平台",v:(s.dmp.syncPlatform||[]).length+" 个"});
+  }
+  const errCnt=Object.keys(s._errors||{}).length;
+  box.innerHTML=`
+    <div class="cfg-preview">
+      <div class="cfg-preview-h" style="display:flex;justify-content:space-between;align-items:center">
+        📋 配置摘要 · 预览
+        <span class="${errCnt?"cfg-badge err":"cfg-badge ok"}">${errCnt?`⚠ ${errCnt} 项待修正`:"✓ 校验通过"}</span>
+      </div>
+      ${rows.map(r=>`<div class="cfg-preview-row"><span class="k">${r.k}</span><span class="v">${r.v}</span></div>`).join("")}
+    </div>`;
+}
+
+/* 通用字段更新（"api.env" / "hive.view" 类 dot-path） */
+window.updateCfg=function(path, value){
+  const s=window.CFG_STATE;const [g,k]=path.split(".");
+  if(k){s[g][k]=value;}else{s[g]=value;}
+  delete s._errors[path];
+  validateCfgForm(false);
+  const box=document.getElementById("cfgCodeBox");
+  if(box){
+    const code={api:genApiCode,hive:genHiveSql,dmp:genDmpDsl}[s.useway]();
+    box.innerHTML=code+`<button class="cfg-code-copy" onclick="copyCfgCode()">复制</button>`;
+  }
+  renderCfgPreview();
+};
+
+/* DMP 条件增删 */
+window.addDmpCond=function(txt){
+  if(!txt)return;
+  window.CFG_STATE.dmp.conditions.push(txt);
+  renderCfgFormArea();renderCfgPreview();
+};
+window.removeDmpCond=function(i){
+  window.CFG_STATE.dmp.conditions.splice(i,1);
+  renderCfgFormArea();renderCfgPreview();
+};
+window.promptDmpCond=function(){
+  const v=prompt("输入筛选条件（示例：城市 = 上海 AND 消费力 ≥ 4）");
+  if(v)addDmpCond(v);
+};
+window.toggleDmpPlatform=function(v){
+  const arr=window.CFG_STATE.dmp.syncPlatform;
+  const i=arr.indexOf(v);
+  if(i>=0)arr.splice(i,1);else arr.push(v);
+  renderCfgFormArea();renderCfgPreview();
+};
+window.estimateDmpReach=function(){
+  const s=window.CFG_STATE;
+  const base=1000, per=180;
+  const n=Math.max(0, Math.round(base/(s.dmp.conditions.length||1) + Math.random()*per));
+  s.dmp.estimateReach=n;
+  showResultToast(`✓ 已重新预估触达人群 ≈ ${n} 万人`);
+  renderCfgFormArea();renderCfgPreview();
+};
+
+/* 代码生成 */
+function genApiCode(){
+  const s=window.CFG_STATE;
+  return `<span class="cmt"># cURL · ${s.api.env}</span>\n`+
+`<span class="kw">curl</span> -H <span class="str">"X-Profile-Token: $TOKEN"</span> \\\n`+
+`     -H <span class="str">"X-Biz-Id: ${s.api.biz||"<biz_id>"}"</span> \\\n`+
+`     --max-time ${(s.api.timeout/1000).toFixed(2)} \\\n`+
+`     -d <span class="str">'{"user_id":"u123","tag_id":"${s.tagId}"${s.api.cbUrl?',"callback":"'+s.api.cbUrl+'"':""}}'</span> \\\n`+
+`     https://profile-${s.api.env}.bytedance.com/api/v1/get\n\n`+
+`<span class="cmt"># Python SDK</span>\n`+
+`<span class="kw">from</span> bytedance_profile <span class="kw">import</span> Client\n`+
+`client = Client(token=<span class="str">"$TOKEN"</span>, biz=<span class="str">"${s.api.biz||"<biz_id>"}"</span>, env=<span class="str">"${s.api.env}"</span>)\n`+
+`val = client.get_tag(user_id=<span class="str">"u123"</span>, tag_id=<span class="str">"${s.tagId}"</span>)`;
+}
+function genHiveSql(){
+  const s=window.CFG_STATE;
+  const view=s.hive.view||"<view_name>";
+  return `<span class="cmt">-- 授权自动脱敏视图（Owner：${s.owner}）</span>\n`+
+`<span class="kw">CREATE OR REPLACE VIEW</span> ${s.hive.db}.${view} <span class="kw">AS</span>\n`+
+`<span class="kw">SELECT</span>\n`+
+`  ${s.hive.joinKey},\n`+
+`  <span class="cmt">/* ${s.tagName} · ${s.level} 已脱敏 */</span>\n`+
+`  ${s.tagId} <span class="kw">AS</span> ${s.tagId}_masked,\n`+
+`  ds\n`+
+`<span class="kw">FROM</span>   ${s.src}\n`+
+`<span class="kw">WHERE</span>  ds = <span class="str">'${s.hive.partition.replace("ds=","")}'</span>\n`+
+`<span class="kw">LIMIT</span>  ${s.hive.limitRow.toLocaleString()};`;
+}
+function genDmpDsl(){
+  const s=window.CFG_STATE;
+  const conds=s.dmp.conditions.length? s.dmp.conditions.map(c=>`    <span class="str">"${c}"</span>`).join(",\n") : `    <span class="cmt">"&lt;请添加至少一条条件&gt;"</span>`;
+  return `<span class="kw">crowd</span>: {\n`+
+`  <span class="kw">name</span>: <span class="str">"${s.dmp.crowdName||"<未命名>"}"</span>,\n`+
+`  <span class="kw">channel</span>: <span class="str">"${s.dmp.channel}"</span>,\n`+
+`  <span class="kw">ttl_day</span>: ${s.dmp.ttlDay},\n`+
+`  <span class="kw">estimate</span>: ${s.dmp.estimateReach}<span class="cmt"> // 万人</span>,\n`+
+`  <span class="kw">sync</span>: [${(s.dmp.syncPlatform||[]).map(p=>`<span class="str">"${p}"</span>`).join(", ")}],\n`+
+`  <span class="kw">conditions</span>: [\n${conds}\n  ]\n`+
+`}`;
+}
+
+/* 复制 */
+window.copyCfgCode=function(){
+  const s=window.CFG_STATE;
+  const raw={api:genApiCode,hive:genHiveSql,dmp:genDmpDsl}[s.useway]().replace(/<[^>]+>/g,"");
+  navigator.clipboard?.writeText(raw);
+  showResultToast("✓ 已复制到剪贴板");
+};
+
+/* 校验 · 一处修正一处刷新 */
+window.validateCfgForm=function(showToast){
+  const s=window.CFG_STATE;
+  const errs={};
+  const qpsMax={"L4":100,"L3-高":2000,"L3-基础":5000,"L2":5000}[s.level]||1000;
+
+  if(s.useway==="api"){
+    if(!/^[a-z0-9_]{6,32}$/.test(s.api.biz||"")) errs["api.biz"]="biz_id 需 6-32 位小写字母/数字/下划线";
+    if(!s.api.qps||s.api.qps<=0) errs["api.qps"]="QPS 需为正数";
+    else if(s.api.qps>qpsMax) errs["api.qps"]=`超过分级上限 ${qpsMax}，请下调或申请提额`;
+    if(s.api.timeout<50||s.api.timeout>3000) errs["api.timeout"]="timeout 需在 50 ~ 3000 ms 之间";
+    if(s.api.cbUrl && !/^https:\/\/.+/.test(s.api.cbUrl)) errs["api.cbUrl"]="回调地址必须以 https:// 开头";
+  }
+  else if(s.useway==="hive"){
+    if(!/^[a-z][a-z0-9_]{2,63}$/.test(s.hive.view||"")) errs["hive.view"]="视图名需 3-64 位，首字符字母，仅小写/数字/下划线";
+    if(!/^ds=/.test(s.hive.partition||"")) errs["hive.partition"]="分区需以 ds= 开头，如 ds=2026-07-15";
+    const rowCap = s.level==="L4"?100000 : s.level==="L3-高"?5000000 : 100000000;
+    if(!s.hive.limitRow||s.hive.limitRow<=0) errs["hive.limitRow"]="行数需为正整数";
+    else if(s.hive.limitRow>rowCap) errs["hive.limitRow"]=`${s.level} 行数上限 ${rowCap.toLocaleString()}`;
+  }
+  else if(s.useway==="dmp"){
+    if(!/^[\u4e00-\u9fa5A-Za-z0-9_]{4,40}$/.test(s.dmp.crowdName||"")) errs["dmp.crowdName"]="人群包名需 4-40 位（中英数下划线）";
+    if(!s.dmp.conditions||s.dmp.conditions.length===0) errs["dmp.conditions"]="至少添加 1 条筛选条件";
+    if(!s.dmp.syncPlatform||s.dmp.syncPlatform.length===0) errs["dmp.syncPlatform"]="至少同步至 1 个平台";
+    const ttlCap = s.level==="L4"?3 : s.level==="L3-高"?7 : 30;
+    if(!s.dmp.ttlDay||s.dmp.ttlDay<=0) errs["dmp.ttlDay"]="有效期需为正整数";
+    else if(s.dmp.ttlDay>ttlCap) errs["dmp.ttlDay"]=`${s.level} 人群包有效期上限 ${ttlCap} 天`;
+  }
+  s._errors=errs;
+  const cnt=Object.keys(errs).length;
+  if(showToast){
+    if(cnt===0) showResultToast("✓ 校验通过 · 可以保存并启用");
+    else showResultToast(`⚠ 校验发现 ${cnt} 项待修正\n请查看红色高亮字段`);
+  }
+  renderCfgFormArea();
+  renderCfgPreview();
+  return cnt===0;
+};
+
+/* 保存并启用 */
+window.submitCfgForm=function(){
+  if(!validateCfgForm(false)){
+    validateCfgForm(true);return;
+  }
+  const s=window.CFG_STATE;
+  const way={api:"API 调用",hive:"Hive 表查询",dmp:"DMP 圈人"}[s.useway];
+  pushAudit("B4 配置使用",`${s.tagId} · ${way}`,s.level, s.level==="L4"?"high":s.level==="L3-高"?"mid":"low");
+  closeFormModal();
+  const detail = s.useway==="api" ? `环境 ${s.api.env} · QPS ${s.api.qps}` :
+                 s.useway==="hive"? `${s.hive.db}.${s.hive.view} · ${s.hive.partition}` :
+                                    `${s.dmp.crowdName} · ${s.dmp.conditions.length} 条件 · 触达 ${s.dmp.estimateReach} 万人`;
+  showResultToast(`✓ 配置已生效 · ${way}\n${detail}\n已写入审计日志 · Owner 已同步`);
 };
 
 window.submitApplication=function(tagId, scene){
